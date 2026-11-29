@@ -1,17 +1,17 @@
 # NodeCrypt App
 
-NodeCrypt is an end-to-end encrypted file storage dApp. This is its web client: files are encrypted in the browser before they leave the device, registered on-chain (Base Sepolia), and stored on IPFS through [nodecrypt-backend](https://github.com/alexolashyn/nodecrypt-backend). Neither the server nor the storage providers ever see plaintext or keys.
+NodeCrypt — децентралізований застосунок для зберігання файлів із наскрізним шифруванням. Це його вебклієнт: файли шифруються в браузері ще до того, як залишають пристрій, реєструються в блокчейні (Base Sepolia) і зберігаються в IPFS через [nodecrypt-backend](https://github.com/alexolashyn/nodecrypt-backend). Ні сервер, ні провайдери сховища ніколи не бачать відкритого вмісту файлів чи ключів.
 
-- **Identity** — signing in with an Ethereum wallet (SIWE); the encryption identity is a P-256 key derived from a wallet signature, so nothing secret is stored.
-- **Encryption** — a master key sealed to the identity key (ECIES), a random key per file wrapped under the master key, AES-256-GCM in 1 MiB chunks for content and metadata.
-- **Storage** — the file's CID, wrapped key and encrypted metadata go to `FileRegistry`; the encrypted bytes are pinned on IPFS and fetched back through public gateways.
-- **Key rotation** — identity, master key, or full re-encryption of every file.
+- **Ідентичність** — вхід через Ethereum-гаманець (SIWE); ключ ідентичності на кривій P-256 виводиться з підпису гаманця, тож жодні секрети не зберігаються.
+- **Шифрування** — майстер-ключ запечатаний ключем ідентичності (ECIES), для кожного файлу генерується випадковий ключ, обгорнутий майстер-ключем; вміст і метадані шифруються AES-256-GCM блоками по 1 МіБ.
+- **Зберігання** — CID файлу, обгорнутий ключ і зашифровані метадані записуються в `FileRegistry`; зашифрований вміст закріплюється в IPFS і завантажується назад через публічні шлюзи.
+- **Ротація ключів** — ротація ключа ідентичності, майстер-ключа або повне перешифрування всіх файлів.
 
-Built with React, Vite, Tailwind, ethers.js v6 and the Web Crypto API; available in English and Ukrainian.
+Побудовано на React, Vite, Tailwind, ethers.js v6 і Web Crypto API; інтерфейс доступний англійською та українською.
 
-## Setup
+## Встановлення
 
-Requirements: Node.js 22.12+, a browser wallet such as MetaMask on Base Sepolia, a running [nodecrypt-backend](https://github.com/alexolashyn/nodecrypt-backend), and the smart-contracts deployed.
+Вимоги: Node.js 22.12+, браузерний гаманець (наприклад, MetaMask) з мережею Base Sepolia, запущений [nodecrypt-backend](https://github.com/alexolashyn/nodecrypt-backend) і розгорнуті смарт-контракти.
 
 ```bash
 npm ci
@@ -19,11 +19,11 @@ cp .env.example .env    # API URL, chain ID, contract addresses, IPFS gateways
 npm run dev             # http://localhost:5173
 ```
 
-`FILE_REGISTRY` and `STORAGE_TIER` addresses must match the ones the backend reads.
+Адреси `FILE_REGISTRY` і `STORAGE_TIER` мають збігатися з тими, що використовує бекенд.
 
-| Command | Purpose |
+| Команда | Призначення |
 |---|---|
-| `npm run build` | Type-check and build to `dist/` |
-| `npm run preview` | Serve the production build |
-| `npm test` | Vitest unit tests (crypto, CID, upload API) |
-| `npm run lint` | ESLint |
+| `npm run build` | Перевірка типів і збірка в `dist/` |
+| `npm run preview` | Запуск production-збірки |
+| `npm test` | Модульні тести Vitest (криптографія, CID, API завантаження) |
+| `npm run lint` | Перевірка коду ESLint |
